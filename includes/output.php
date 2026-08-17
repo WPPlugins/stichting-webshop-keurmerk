@@ -94,7 +94,7 @@ function webshop_keurmerk_member_is_active( $member_id ) {
     }
 
     $active   = false;
-    $endpoint = 'https://www.keurmerk.info/wp-json/keurmerk/v1/member-status?key=' . rawurlencode( $member_id );
+    $endpoint = 'https://www.keurmerk.info/wp-json/keurmerk/v1/member-status?key=' . rawurlencode( $member_id ) . '&platform=woocommerce';
     $response = wp_remote_get( $endpoint, array( 'timeout' => 5 ) );
 
     if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
