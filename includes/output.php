@@ -70,9 +70,50 @@ function webshop_keurmerk_widget_allowed_html() {
     );
 }
 
+/**
+ * Vraagt bij keurmerk.info op of dit lidnummer nog een actieve/goedgekeurde
+ * aansluiting heeft, met caching zodat dit niet bij elke paginaweergave
+ * hoeft te worden opgevraagd.
+ *
+ * Faalt bewust "closed": als de check niet vers uitgevoerd kan worden
+ * (timeout, netwerkfout, onverwachte respons), wordt het lidmaatschap als
+ * niet-actief beschouwd zodat het keurmerk nooit ongeverifieerd getoond
+ * wordt. Een eerder succesvol resultaat blijft 1 uur uit de transient-cache
+ * komen; pas bij het verlopen daarvan wordt opnieuw live gecontroleerd.
+ */
+function webshop_keurmerk_member_is_active( $member_id ) {
+    $member_id = trim( (string) $member_id );
+    if ( '' === $member_id ) {
+        return false;
+    }
+
+    $transient_key = 'wk_member_active_' . $member_id;
+    $cached        = get_transient( $transient_key );
+    if ( false !== $cached ) {
+        return '1' === $cached;
+    }
+
+    $active   = false;
+    $endpoint = 'https://www.keurmerk.info/wp-json/keurmerk/v1/member-status?key=' . rawurlencode( $member_id );
+    $response = wp_remote_get( $endpoint, array( 'timeout' => 5 ) );
+
+    if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
+        $body = json_decode( wp_remote_retrieve_body( $response ), true );
+        if ( is_array( $body ) && ! empty( $body['active'] ) ) {
+            $active = true;
+        }
+    }
+
+    set_transient( $transient_key, $active ? '1' : '0', 3600 );
+    return $active;
+}
+
 function webshop_keurmerk_frontend_html() {
     $options = webshop_keurmerk_get_options();
     if ( '' === $options['member_id'] ) {
+        return '';
+    }
+    if ( ! webshop_keurmerk_member_is_active( $options['member_id'] ) ) {
         return '';
     }
     $html = webshop_keurmerk_badge_html(

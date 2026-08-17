@@ -4,7 +4,7 @@ Tags: keurmerk, reviews, woocommerce, trust badge, trustmark
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,9 @@ No. The plugin itself does not collect any data and does not set cookies.
 In your member portal on keurmerk.info, or in your membership confirmation email.
 
 == Changelog ==
+
+= 1.0.1 =
+* The badge is now only shown after a live check confirms the membership is active/approved with Stichting Webshop Keurmerk (cached for 1 hour). Previously the badge showed as soon as a member number was entered, without verifying it was actually approved or still active.
 
 = 1.0.0 =
 * First release: trust badge with member link, review widget via widget code, footer/shortcode/block placement.
