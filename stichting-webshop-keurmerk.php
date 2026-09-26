@@ -3,7 +3,7 @@
  * Plugin Name: Stichting Webshop Keurmerk
  * Plugin URI: https://www.keurmerk.info/installatie-en-implementatie-webshop-keurmerk/
  * Description: Toon het officiële Webshop Keurmerk-logo en je reviewwidget op je webshop. Vul je lidnummer in en klaar.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author: Stichting Webshop Keurmerk
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'WEBSHOP_KEURMERK_VERSION', '1.1.0' );
+define( 'WEBSHOP_KEURMERK_VERSION', '1.1.1' );
 define( 'WEBSHOP_KEURMERK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WEBSHOP_KEURMERK_URL', plugin_dir_url( __FILE__ ) );
 

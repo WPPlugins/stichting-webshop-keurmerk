@@ -4,7 +4,7 @@ Tags: keurmerk, reviews, woocommerce, trust badge, trustmark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,10 @@ No. The plugin does not set cookies.
 
 Only if you enter an API key: the billing email address of the order and the language of the invitation (Dutch or English). Each order gets at most one invitation, and a note is added to the order. Mention this in your privacy statement.
 
+= I already use the WooCommerce webhook from my member portal. Should I also enter an API key? =
+
+No. Use one of the two. If the webhook from your member portal already sends invitations, leave the API key field in the plugin empty, otherwise a customer may receive two invitations for the same order.
+
 = Where do I find my member number? =
 
 In your member portal on keurmerk.info, or in your membership confirmation email.
@@ -59,6 +63,9 @@ This plugin connects to services of Stichting Webshop Keurmerk:
 Terms and privacy policy of Stichting Webshop Keurmerk: https://www.keurmerk.info/algemene-voorwaarden/ and https://www.keurmerk.info/privacy-policy/
 
 == Changelog ==
+
+= 1.1.1 =
+* Settings screen and FAQ now warn not to combine the plugin's review invitations with the WooCommerce webhook from the member portal, to avoid double invitations.
 
 = 1.1.0 =
 * New: automatic review invitations for WooCommerce orders. Enter an API key from your member portal and choose the order statuses; each order gets at most one invitation and an order note shows the result.

@@ -114,6 +114,7 @@ function webshop_keurmerk_render_settings_page() {
             <?php if ( $known_statuses ) : ?>
             <h2><?php esc_html_e( 'Review-uitnodigingen (optioneel)', 'stichting-webshop-keurmerk' ); ?></h2>
             <p><?php esc_html_e( 'Maak in je ledenportaal op keurmerk.info (Reviews, Integratie, API / webshop koppeling) een API-sleutel aan met als doel "Handmatig" en plak hem hieronder. Krijgt een bestelling een van de gekozen statussen, dan geeft de plugin het e-mailadres van de klant door aan Webshop Keurmerk, dat de uitnodiging verstuurt met de wachttijd uit je ledenportaal. Elke bestelling krijgt hooguit één uitnodiging. Leeg laten betekent geen uitnodigingen. Vermeld dit in je privacyverklaring.', 'stichting-webshop-keurmerk' ); ?></p>
+            <div class="notice notice-info inline"><p><?php esc_html_e( 'Gebruik je al de WooCommerce-webhook uit je ledenportaal voor review-uitnodigingen? Laat dan het veld API-sleutel hieronder leeg. Anders kan je klant voor dezelfde bestelling twee uitnodigingen krijgen.', 'stichting-webshop-keurmerk' ); ?></p></div>
             <table class="form-table" role="presentation">
                 <tr>
                     <th scope="row"><label for="wk_invite_api_key"><?php esc_html_e( 'API-sleutel', 'stichting-webshop-keurmerk' ); ?></label></th>
