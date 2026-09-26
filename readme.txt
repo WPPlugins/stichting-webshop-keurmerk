@@ -2,9 +2,9 @@
 Contributors: mark372
 Tags: keurmerk, reviews, woocommerce, trust badge, trustmark
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,8 +17,9 @@ Are you a member of Stichting Webshop Keurmerk, the Dutch trust mark for online 
 * Trust badge with a link to your member page: just enter your member number
 * Review widget: paste the code from your member portal (Reviews, Integration)
 * Three ways to place it: automatically in the footer, the shortcode [webshop-keurmerk], or the "Webshop Keurmerk" block in the editor
+* Automatic review invitations for WooCommerce orders (optional): when an order reaches the status you choose, Webshop Keurmerk invites the customer to write a review
 * Works with and without WooCommerce
-* Privacy-friendly: the plugin does not collect any data and does not set cookies
+* Privacy-friendly: the plugin sets no cookies and only sends customer email addresses to Webshop Keurmerk if you switch on review invitations
 
 Not a member yet? See https://www.keurmerk.info/ for the requirements and how to apply.
 
@@ -28,6 +29,7 @@ Not a member yet? See https://www.keurmerk.info/ for the requirements and how to
 2. Go to Settings, Webshop Keurmerk.
 3. Enter your member number and save. The badge now shows automatically in your footer.
 4. Optional: paste the widget code from your member portal to also show reviews.
+5. Optional (WooCommerce): create an API key with purpose "Handmatig" in your member portal (Reviews, Integration, API / webshop connection), paste it under Review invitations and choose the order status that triggers the invitation (default: Completed).
 
 == Frequently Asked Questions ==
 
@@ -37,13 +39,30 @@ Yes. The trust badge may only be displayed by stores that are a member of Sticht
 
 = Does this plugin set cookies? =
 
-No. The plugin itself does not collect any data and does not set cookies.
+No. The plugin does not set cookies.
+
+= Which data does the plugin send for review invitations? =
+
+Only if you enter an API key: the billing email address of the order and the language of the invitation (Dutch or English). Each order gets at most one invitation, and a note is added to the order. Mention this in your privacy statement.
 
 = Where do I find my member number? =
 
 In your member portal on keurmerk.info, or in your membership confirmation email.
 
+== External services ==
+
+This plugin connects to services of Stichting Webshop Keurmerk:
+
+* Membership check: to decide whether the badge may be shown, the plugin asks https://www.keurmerk.info/wp-json/keurmerk/v1/member-status whether your member number is active. It sends your member number and the name of the platform (woocommerce). The result is cached for one hour. No personal data is sent.
+* Review invitations (optional, WooCommerce only, off until you enter an API key): when an order reaches a status you selected, the plugin sends your API key, the invitation language and the customer's billing email address to https://api.keurmerk.info/v1/reviews/invitations. Webshop Keurmerk then emails the review invitation.
+
+Terms and privacy policy of Stichting Webshop Keurmerk: https://www.keurmerk.info/algemene-voorwaarden/ and https://www.keurmerk.info/privacy-policy/
+
 == Changelog ==
+
+= 1.1.0 =
+* New: automatic review invitations for WooCommerce orders. Enter an API key from your member portal and choose the order statuses; each order gets at most one invitation and an order note shows the result.
+* Declared compatible with WooCommerce High-Performance Order Storage (HPOS).
 
 = 1.0.2 =
 * The status check now also reports which platform is asking (internal use only, no personal data), so we can see which integrations are actually being used.

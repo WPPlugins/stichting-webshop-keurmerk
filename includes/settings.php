@@ -8,6 +8,9 @@ function webshop_keurmerk_default_options() {
         'member_id'   => '',
         'widget_code' => '',
         'show_footer' => 1,
+        'invite_api_key'  => '',
+        'invite_statuses' => array( 'completed' ),
+        'invite_language' => 'auto',
     );
 }
 
@@ -52,6 +55,17 @@ function webshop_keurmerk_sanitize_options( $input ) {
     }
 
     $out['show_footer'] = empty( $input['show_footer'] ) ? 0 : 1;
+
+    $out['invite_api_key']  = webshop_keurmerk_sanitize_api_key( isset( $input['invite_api_key'] ) ? $input['invite_api_key'] : '' );
+    $out['invite_language'] = webshop_keurmerk_sanitize_language_setting( isset( $input['invite_language'] ) ? $input['invite_language'] : 'auto' );
+    $known                  = webshop_keurmerk_known_statuses();
+    if ( $known ) {
+        $out['invite_statuses'] = webshop_keurmerk_sanitize_statuses( isset( $input['invite_statuses'] ) ? $input['invite_statuses'] : array(), $known );
+    } else {
+        // Zonder WooCommerce staat het formulier er niet; bestaande keuze bewaren.
+        $current                = get_option( 'webshop_keurmerk_options', array() );
+        $out['invite_statuses'] = isset( $current['invite_statuses'] ) ? (array) $current['invite_statuses'] : $out['invite_statuses'];
+    }
     return $out;
 }
 
@@ -96,6 +110,39 @@ function webshop_keurmerk_render_settings_page() {
                     </td>
                 </tr>
             </table>
+            <?php $known_statuses = webshop_keurmerk_known_statuses(); ?>
+            <?php if ( $known_statuses ) : ?>
+            <h2><?php esc_html_e( 'Review-uitnodigingen (optioneel)', 'stichting-webshop-keurmerk' ); ?></h2>
+            <p><?php esc_html_e( 'Maak in je ledenportaal op keurmerk.info (Reviews, Integratie, API / webshop koppeling) een API-sleutel aan met als doel "Handmatig" en plak hem hieronder. Krijgt een bestelling een van de gekozen statussen, dan geeft de plugin het e-mailadres van de klant door aan Webshop Keurmerk, dat de uitnodiging verstuurt met de wachttijd uit je ledenportaal. Elke bestelling krijgt hooguit één uitnodiging. Leeg laten betekent geen uitnodigingen. Vermeld dit in je privacyverklaring.', 'stichting-webshop-keurmerk' ); ?></p>
+            <table class="form-table" role="presentation">
+                <tr>
+                    <th scope="row"><label for="wk_invite_api_key"><?php esc_html_e( 'API-sleutel', 'stichting-webshop-keurmerk' ); ?></label></th>
+                    <td><input name="webshop_keurmerk_options[invite_api_key]" id="wk_invite_api_key" type="text" value="<?php echo esc_attr( $options['invite_api_key'] ); ?>" class="regular-text" autocomplete="off" /></td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e( 'Uitnodiging sturen bij status', 'stichting-webshop-keurmerk' ); ?></th>
+                    <td>
+                        <?php foreach ( $known_statuses as $status_key => $status_label ) : ?>
+                            <?php $status_slug = webshop_keurmerk_strip_wc_prefix( $status_key ); ?>
+                            <label style="display:block;margin-bottom:4px;">
+                                <input type="checkbox" name="webshop_keurmerk_options[invite_statuses][]" value="<?php echo esc_attr( $status_slug ); ?>" <?php checked( in_array( $status_slug, (array) $options['invite_statuses'], true ) ); ?> />
+                                <?php echo esc_html( $status_label ); ?>
+                            </label>
+                        <?php endforeach; ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="wk_invite_language"><?php esc_html_e( 'Taal van de uitnodiging', 'stichting-webshop-keurmerk' ); ?></label></th>
+                    <td>
+                        <select name="webshop_keurmerk_options[invite_language]" id="wk_invite_language">
+                            <option value="auto" <?php selected( 'auto', $options['invite_language'] ); ?>><?php esc_html_e( 'Automatisch: Nederlands voor factuuradres in Nederland of België, anders Engels', 'stichting-webshop-keurmerk' ); ?></option>
+                            <option value="nl" <?php selected( 'nl', $options['invite_language'] ); ?>><?php esc_html_e( 'Altijd Nederlands', 'stichting-webshop-keurmerk' ); ?></option>
+                            <option value="en" <?php selected( 'en', $options['invite_language'] ); ?>><?php esc_html_e( 'Altijd Engels', 'stichting-webshop-keurmerk' ); ?></option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <?php endif; ?>
             <?php submit_button( __( 'Instellingen opslaan', 'stichting-webshop-keurmerk' ) ); ?>
         </form>
         <p><a href="https://www.keurmerk.info/installatie-en-implementatie-webshop-keurmerk/" target="_blank" rel="noopener"><?php esc_html_e( 'Hulp nodig? Bekijk de installatiepagina op keurmerk.info', 'stichting-webshop-keurmerk' ); ?></a></p>
