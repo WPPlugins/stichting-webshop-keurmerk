@@ -17,7 +17,7 @@ function webshop_keurmerk_sanitize_widget_code( $code ) {
         return '';
     }
     $allowed_tags  = array( 'div', 'span', 'a', 'img', 'p', 'br', 'script', 'iframe' );
-    $allowed_attrs = array( 'href', 'src', 'class', 'id', 'width', 'height', 'alt', 'title', 'target', 'rel', 'style', 'loading', 'frameborder', 'scrolling', 'data-id', 'data-key' );
+    $allowed_attrs = array( 'href', 'src', 'class', 'id', 'width', 'height', 'alt', 'title', 'target', 'rel', 'style', 'loading', 'frameborder', 'scrolling', 'data-id', 'data-key', 'data-webshop', 'data-vorm', 'data-kant', 'data-product', 'defer', 'async', 'charset', 'border' );
 
     $doc = new DOMDocument();
     libxml_use_internal_errors( true );
@@ -55,7 +55,7 @@ function webshop_keurmerk_sanitize_node( $node, $allowed_tags, $allowed_attrs ) 
         }
         if ( 'script' === $tag || 'iframe' === $tag ) {
             $src    = (string) $child->getAttribute( 'src' );
-            $src_ok = (bool) preg_match( '#^https://(www\.)?keurmerk\.info/#i', $src );
+            $src_ok = (bool) preg_match( '#^https://([a-z0-9-]+\.)*keurmerk\.info/#i', $src );
             $inline = ( 'script' === $tag && '' !== trim( (string) $child->textContent ) );
             if ( ! $src_ok || $inline ) {
                 $node->removeChild( $child );

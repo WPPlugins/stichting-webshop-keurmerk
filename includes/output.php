@@ -53,8 +53,15 @@ function webshop_keurmerk_widget_allowed_html() {
         ),
         'br'     => array(),
         'script' => array(
-            'src' => true,
-            'id'  => true,
+            'src'          => true,
+            'id'           => true,
+            'data-webshop' => true,
+            'data-vorm'    => true,
+            'data-kant'    => true,
+            'data-product' => true,
+            'defer'        => true,
+            'async'        => true,
+            'charset'      => true,
         ),
         'iframe' => array(
             'src'         => true,

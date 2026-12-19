@@ -4,7 +4,7 @@ Tags: keurmerk, reviews, woocommerce, trust badge, trustmark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ This plugin connects to services of Stichting Webshop Keurmerk:
 Terms and privacy policy of Stichting Webshop Keurmerk: https://www.keurmerk.info/algemene-voorwaarden/ and https://www.keurmerk.info/privacy-policy/
 
 == Changelog ==
+
+= 1.1.2 =
+* The widget code field now accepts the review widget and the sidebar or popup code from the member portal (sys.keurmerk.info). Earlier versions removed that code when saving.
 
 = 1.1.1 =
 * Settings screen and FAQ now warn not to combine the plugin's review invitations with the WooCommerce webhook from the member portal, to avoid double invitations.
