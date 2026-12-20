@@ -115,6 +115,36 @@ function webshop_keurmerk_member_is_active( $member_id ) {
     return $active;
 }
 
+/**
+ * Het artikelnummer van de productpagina die nu getoond wordt, of '' op elke andere pagina.
+ *
+ * Zelfde regel als bij de review-uitnodiging: het artikelnummer (SKU) van het
+ * hoofdproduct, en zonder SKU het product-ID. Zo hoort de beoordeling die een klant
+ * via de uitnodiging geeft bij het artikel dat de widget op deze pagina toont.
+ */
+function webshop_keurmerk_page_product_id() {
+    $id = '';
+    if ( function_exists( 'is_product' ) && function_exists( 'wc_get_product' ) && is_product() ) {
+        $product_id = function_exists( 'get_queried_object_id' ) ? (int) get_queried_object_id() : 0;
+        $product    = $product_id > 0 ? wc_get_product( $product_id ) : null;
+        if ( $product && is_object( $product ) && method_exists( $product, 'get_sku' ) ) {
+            $id = trim( (string) $product->get_sku() );
+        }
+        if ( '' === $id && $product_id > 0 ) {
+            $id = (string) $product_id;
+        }
+    }
+    if ( function_exists( 'apply_filters' ) ) {
+        /**
+         * Pas het artikelnummer voor de widget aan, of geef '' terug om het weg te laten.
+         *
+         * @param string $id Artikelnummer (SKU) of product-ID, of '' buiten een productpagina.
+         */
+        $id = (string) apply_filters( 'webshop_keurmerk_page_product_id', $id );
+    }
+    return $id;
+}
+
 function webshop_keurmerk_frontend_html() {
     $options = webshop_keurmerk_get_options();
     if ( '' === $options['member_id'] ) {
@@ -126,7 +156,7 @@ function webshop_keurmerk_frontend_html() {
     $html = webshop_keurmerk_badge_html(
         $options['member_id'],
         WEBSHOP_KEURMERK_URL . 'assets/keurmerk-logo.png',
-        $options['widget_code']
+        webshop_keurmerk_widget_with_product( $options['widget_code'], webshop_keurmerk_page_product_id() )
     );
     return wp_kses( $html, webshop_keurmerk_widget_allowed_html() );
 }

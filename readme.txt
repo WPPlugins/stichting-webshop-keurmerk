@@ -4,7 +4,7 @@ Tags: keurmerk, reviews, woocommerce, trust badge, trustmark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ This plugin connects to services of Stichting Webshop Keurmerk:
 Terms and privacy policy of Stichting Webshop Keurmerk: https://www.keurmerk.info/algemene-voorwaarden/ and https://www.keurmerk.info/privacy-policy/
 
 == Changelog ==
+
+= 1.1.5 =
+* Product pages (WooCommerce): if your widget code is the sidebar or popup code from your member portal, the plugin now adds the product number to it (the SKU, or the product ID if there is no SKU). The widget then also shows the reviews of that product. It is the same number the review invitation sends. A data-product you entered yourself is left as it is. Developers can change or remove the number with the filter webshop_keurmerk_page_product_id.
 
 = 1.1.4 =
 * Review invitations now include the first product of the order (SKU, or the product ID if there is no SKU, and the product name), so the customer can review that product too. An order with several products still gets one invitation. Developers can change or remove the product with the filter webshop_keurmerk_invite_product.

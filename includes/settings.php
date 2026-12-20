@@ -96,7 +96,7 @@ function webshop_keurmerk_render_settings_page() {
                     <th scope="row"><label for="wk_widget_code"><?php esc_html_e( 'Widgetcode (optioneel)', 'stichting-webshop-keurmerk' ); ?></label></th>
                     <td>
                         <textarea name="webshop_keurmerk_options[widget_code]" id="wk_widget_code" rows="6" class="large-text code"><?php echo esc_textarea( $options['widget_code'] ); ?></textarea>
-                        <p class="description"><?php esc_html_e( 'Plak hier de code uit je ledenportaal, onder Integratie. Onveilige code wordt automatisch verwijderd.', 'stichting-webshop-keurmerk' ); ?></p>
+                        <p class="description"><?php esc_html_e( 'Plak hier de code uit je ledenportaal, onder Integratie. Onveilige code wordt automatisch verwijderd. Gebruik je de zijbalk- of popupcode in een WooCommerce-winkel, dan vult de plugin op elke productpagina zelf het artikelnummer in, zodat ook de beoordelingen van dat artikel te zien zijn.', 'stichting-webshop-keurmerk' ); ?></p>
                     </td>
                 </tr>
                 <tr>
