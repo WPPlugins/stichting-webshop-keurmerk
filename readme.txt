@@ -4,7 +4,7 @@ Tags: keurmerk, reviews, woocommerce, trust badge, trustmark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ No. The plugin does not set cookies.
 
 = Which data does the plugin send for review invitations? =
 
-Only if you enter an API key: the billing email address of the order and the language of the invitation (Dutch or English). Each order gets at most one invitation, and a note is added to the order. Mention this in your privacy statement.
+Only if you enter an API key: the billing email address of the order, the language of the invitation (Dutch or English) and the first product of the order (its SKU, or the product ID if it has no SKU, and its name), so the customer can also review that product. Each order gets at most one invitation, and a note is added to the order. Mention this in your privacy statement.
 
 = I already use the WooCommerce webhook from my member portal. Should I also enter an API key? =
 
@@ -58,11 +58,14 @@ In your member portal, under Koppelingen (Integrations). Each webshop has its ow
 This plugin connects to services of Stichting Webshop Keurmerk:
 
 * Membership check: to decide whether the badge may be shown, the plugin asks https://www.keurmerk.info/wp-json/keurmerk/v1/member-status whether your webshop number is active. It sends your webshop number and the name of the platform (woocommerce). The result is cached for one hour. No personal data is sent.
-* Review invitations (optional, WooCommerce only, off until you enter an API key): when an order reaches a status you selected, the plugin sends your API key, the invitation language and the customer's billing email address to https://api.keurmerk.info/v1/reviews/invitations. Webshop Keurmerk then emails the review invitation.
+* Review invitations (optional, WooCommerce only, off until you enter an API key): when an order reaches a status you selected, the plugin sends your API key, the invitation language, the customer's billing email address and the SKU (or product ID) and name of the first product of the order to https://api.keurmerk.info/v1/reviews/invitations. Webshop Keurmerk then emails the review invitation.
 
 Terms and privacy policy of Stichting Webshop Keurmerk: https://www.keurmerk.info/algemene-voorwaarden/ and https://www.keurmerk.info/privacy-policy/
 
 == Changelog ==
+
+= 1.1.4 =
+* Review invitations now include the first product of the order (SKU, or the product ID if there is no SKU, and the product name), so the customer can review that product too. An order with several products still gets one invitation. Developers can change or remove the product with the filter webshop_keurmerk_invite_product.
 
 = 1.1.3 =
 * The field "Lidnummer" is now called "Webshopnummer" (webshop number). The badge and the membership check have always worked on the number of the webshop, which differs from the member number. Nothing changes for stores where the badge already shows.

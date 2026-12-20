@@ -29,6 +29,43 @@ function webshop_keurmerk_on_status_changed( $order_id, $from, $to ) {
     webshop_keurmerk_send_invite( (int) $order_id );
 }
 
+/**
+ * Het eerste artikel van de bestelling, voor de productreview.
+ *
+ * Een bestelling krijgt een uitnodiging, ook met meerdere artikelen: het
+ * eerste artikel op de bon gaat mee. Het productId is het artikelnummer (SKU)
+ * van het hoofdproduct, en zonder SKU het product-ID. Dat is hetzelfde nummer
+ * dat de winkel bij data-product in de widgetcode zet.
+ *
+ * @return array Leeg, of productId met eventueel productName.
+ */
+function webshop_keurmerk_first_item_product( $order ) {
+    $fields = array();
+    foreach ( (array) $order->get_items() as $item ) {
+        if ( ! is_object( $item ) || ! method_exists( $item, 'get_product_id' ) ) {
+            continue;
+        }
+        $product_id = (int) $item->get_product_id();
+        $product    = ( $product_id > 0 && function_exists( 'wc_get_product' ) ) ? wc_get_product( $product_id ) : null;
+        $id         = $product ? (string) $product->get_sku() : '';
+        if ( '' === trim( $id ) && $product_id > 0 ) {
+            $id = (string) $product_id;
+        }
+        $fields = webshop_keurmerk_invite_product( $id, $item->get_name() );
+        break; // Alleen het eerste artikel.
+    }
+    if ( function_exists( 'apply_filters' ) ) {
+        /**
+         * Pas de productvelden aan, of geef een lege array terug om ze weg te laten.
+         *
+         * @param array    $fields Leeg, of productId met eventueel productName.
+         * @param WC_Order $order  De bestelling.
+         */
+        $fields = (array) apply_filters( 'webshop_keurmerk_invite_product', $fields, $order );
+    }
+    return $fields;
+}
+
 add_action( 'webshop_keurmerk_send_invite', 'webshop_keurmerk_send_invite' );
 function webshop_keurmerk_send_invite( $order_id ) {
     if ( ! function_exists( 'wc_get_order' ) ) {
@@ -64,7 +101,8 @@ function webshop_keurmerk_send_invite( $order_id ) {
                 )
             );
             return array( 'code' => is_wp_error( $r ) ? 0 : (int) wp_remote_retrieve_response_code( $r ) );
-        }
+        },
+        webshop_keurmerk_first_item_product( $order )
     );
 
     if ( 'sent' === $result ) {
