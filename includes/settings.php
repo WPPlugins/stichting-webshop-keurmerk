@@ -50,7 +50,7 @@ function webshop_keurmerk_sanitize_options( $input ) {
         add_settings_error(
             'webshop_keurmerk',
             'wk_widget_unsafe',
-            __( 'De geplakte widgetcode kan niet veilig worden getoond en is daarom niet opgeslagen. Kopieer de code opnieuw uit je ledenportaal (Reviews, Integratie) of neem contact op met Webshop Keurmerk.', 'stichting-webshop-keurmerk' )
+            __( 'De geplakte widgetcode kan niet veilig worden getoond en is daarom niet opgeslagen. Kopieer de code opnieuw uit je ledenportaal (Integratie) of neem contact op met Webshop Keurmerk.', 'stichting-webshop-keurmerk' )
         );
     }
 
@@ -78,25 +78,25 @@ function webshop_keurmerk_render_settings_page() {
     ?>
     <div class="wrap">
         <h1><?php esc_html_e( 'Webshop Keurmerk', 'stichting-webshop-keurmerk' ); ?></h1>
-        <p><?php esc_html_e( 'Vul je lidnummer in om het keurmerklogo met een link naar jouw pagina op keurmerk.info te tonen. Plak daarnaast eventueel de widgetcode uit je ledenportaal (Reviews, Integratie) om ook je reviews te laten zien.', 'stichting-webshop-keurmerk' ); ?></p>
+        <p><?php esc_html_e( 'Vul je webshopnummer in om het keurmerklogo met een link naar jouw pagina op keurmerk.info te tonen. Plak daarnaast eventueel de widgetcode uit je ledenportaal (Integratie) om ook je reviews te laten zien.', 'stichting-webshop-keurmerk' ); ?></p>
         <?php if ( '' === $options['member_id'] ) : ?>
-            <div class="notice notice-warning"><p><?php esc_html_e( 'Er is nog geen lidnummer ingevuld. Zolang dit veld leeg is, toont de plugin niets op je site.', 'stichting-webshop-keurmerk' ); ?></p></div>
+            <div class="notice notice-warning"><p><?php esc_html_e( 'Er is nog geen webshopnummer ingevuld. Zolang dit veld leeg is, toont de plugin niets op je site.', 'stichting-webshop-keurmerk' ); ?></p></div>
         <?php endif; ?>
         <form action="options.php" method="post">
             <?php settings_fields( 'webshop_keurmerk' ); ?>
             <table class="form-table" role="presentation">
                 <tr>
-                    <th scope="row"><label for="wk_member_id"><?php esc_html_e( 'Lidnummer', 'stichting-webshop-keurmerk' ); ?></label></th>
+                    <th scope="row"><label for="wk_member_id"><?php esc_html_e( 'Webshopnummer', 'stichting-webshop-keurmerk' ); ?></label></th>
                     <td>
                         <input name="webshop_keurmerk_options[member_id]" id="wk_member_id" type="text" value="<?php echo esc_attr( $options['member_id'] ); ?>" class="regular-text" inputmode="numeric" />
-                        <p class="description"><?php esc_html_e( 'Je vindt je lidnummer in je ledenportaal of in je aanmeldbevestiging. Alleen cijfers.', 'stichting-webshop-keurmerk' ); ?></p>
+                        <p class="description"><?php esc_html_e( 'Je vindt je webshopnummer in je ledenportaal onder Koppelingen. Let op: dit is niet je lidnummer. Alleen cijfers.', 'stichting-webshop-keurmerk' ); ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label for="wk_widget_code"><?php esc_html_e( 'Widgetcode (optioneel)', 'stichting-webshop-keurmerk' ); ?></label></th>
                     <td>
                         <textarea name="webshop_keurmerk_options[widget_code]" id="wk_widget_code" rows="6" class="large-text code"><?php echo esc_textarea( $options['widget_code'] ); ?></textarea>
-                        <p class="description"><?php esc_html_e( 'Plak hier de code uit je ledenportaal: Reviews, daarna Integratie. Onveilige code wordt automatisch verwijderd.', 'stichting-webshop-keurmerk' ); ?></p>
+                        <p class="description"><?php esc_html_e( 'Plak hier de code uit je ledenportaal, onder Integratie. Onveilige code wordt automatisch verwijderd.', 'stichting-webshop-keurmerk' ); ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -113,7 +113,7 @@ function webshop_keurmerk_render_settings_page() {
             <?php $known_statuses = webshop_keurmerk_known_statuses(); ?>
             <?php if ( $known_statuses ) : ?>
             <h2><?php esc_html_e( 'Review-uitnodigingen (optioneel)', 'stichting-webshop-keurmerk' ); ?></h2>
-            <p><?php esc_html_e( 'Maak in je ledenportaal op keurmerk.info (Reviews, Integratie, API / webshop koppeling) een API-sleutel aan met als doel "Handmatig" en plak hem hieronder. Krijgt een bestelling een van de gekozen statussen, dan geeft de plugin het e-mailadres van de klant door aan Webshop Keurmerk, dat de uitnodiging verstuurt met de wachttijd uit je ledenportaal. Elke bestelling krijgt hooguit één uitnodiging. Leeg laten betekent geen uitnodigingen. Vermeld dit in je privacyverklaring.', 'stichting-webshop-keurmerk' ); ?></p>
+            <p><?php esc_html_e( 'Maak in je ledenportaal op keurmerk.info (Koppelingen, tabblad Api sleutel) een API-sleutel aan met als doel "Handmatig" en plak hem hieronder. Krijgt een bestelling een van de gekozen statussen, dan geeft de plugin het e-mailadres van de klant door aan Webshop Keurmerk, dat de uitnodiging verstuurt met de wachttijd uit je ledenportaal. Elke bestelling krijgt hooguit één uitnodiging. Leeg laten betekent geen uitnodigingen. Vermeld dit in je privacyverklaring.', 'stichting-webshop-keurmerk' ); ?></p>
             <div class="notice notice-info inline"><p><?php esc_html_e( 'Gebruik je al de WooCommerce-webhook uit je ledenportaal voor review-uitnodigingen? Laat dan het veld API-sleutel hieronder leeg. Anders kan je klant voor dezelfde bestelling twee uitnodigingen krijgen.', 'stichting-webshop-keurmerk' ); ?></p></div>
             <table class="form-table" role="presentation">
                 <tr>
